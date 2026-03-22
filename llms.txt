@@ -1,0 +1,43 @@
+# ai-mood-journal
+
+A Model Context Protocol (MCP) server providing gentle daily mood check-ins for children, emotional pattern tracking, and weekly parent digest reports.
+
+## Purpose
+Children get a warm, age-appropriate mood check-in at the start of AI sessions. Emotional data is tracked privately in local SQLite with AES-256-GCM encryption. Concerning patterns trigger parent alerts; weekly digests deliver thoughtful summaries.
+
+## Tools
+
+### check_in
+Log a child's daily mood check-in.
+- profileId: child identifier
+- mood: one of great|okay|not_great|frustrated|anxious|tired (or numeric 1-5)
+- freeText: optional free-form text (encrypted at rest)
+
+### get_mood_summary
+Get mood trends and flags for a profile over recent days.
+- profileId: child identifier
+- days: lookback window (default 7)
+
+### get_weekly_digest
+Generate the weekly parent digest report.
+- profileId: child identifier
+- weekStart: ISO date of week start (default last Sunday)
+
+### list_entries
+List recent mood entries for a profile.
+- profileId: child identifier
+- limit: max entries to return (default 30)
+
+### send_digest
+Generate and send the weekly digest via Telegram or email.
+- profileId: child identifier
+
+### get_guidance
+Get parent guidance for a specific concern flag.
+- flag: one of consecutive_low_mood|declining_trend|acute_drop|persistent_anxiety|social_withdrawal|crisis_language
+
+## Privacy
+- Free text never stored in plaintext — AES-256-GCM encrypted
+- Parent digests surface themes, never verbatim child quotes
+- All data stays local (SQLite file on user's machine)
+- No external API calls except optional Telegram/SMTP for notifications
